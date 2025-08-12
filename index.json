@@ -1,0 +1,92 @@
+[
+{
+	"uri": "/1-introdution/",
+	"title": "Introduction",
+	"tags": [],
+	"description": "",
+	"content": "Network Cost Optimization \u0026amp; FinOps on AWS focuses on reducing network costs on AWS — such as data transfer, NAT Gateway usage, and inter-region traffic — while maintaining performance.\nBased on FinOps principles, this topic promotes collaboration between finance, engineering, and business teams to monitor, optimize, and manage network usage.\nThe goal is to achieve cost transparency, operational efficiency, and sustainable cloud spending through AWS tools, optimization methods, and automation.\n"
+},
+{
+	"uri": "/",
+	"title": "Network Cost Optimization &amp; FinOps on AWS",
+	"tags": [],
+	"description": "",
+	"content": "Network Cost Optimization \u0026amp; FinOps on AWS Network Cost Optimization \u0026amp; FinOps on AWS focuses on reducing AWS networking expenses such as data transfer, NAT Gateway, and inter-region traffic while maintaining performance. Using FinOps principles, it promotes collaboration between finance, engineering, and business teams to monitor, optimize, and govern network usage. The goal is to achieve cost transparency, operational efficiency, and sustainable cloud spending through AWS tools, best practices, and automation.\n"
+},
+{
+	"uri": "/2-preparation/",
+	"title": "Preparation",
+	"tags": [],
+	"description": "",
+	"content": "Below are the services you need to prepare for the \u0026ldquo;Network Cost Optimization \u0026amp; FinOps on AWS\u0026rdquo; workshop so you can deploy smoothly:\nS3 Athena AWS Glue Simple Notification Service (SNS) QuickSight AWS Budgets VPC Flow Logs "
+},
+{
+	"uri": "/3-create-s3/",
+	"title": "Create S3",
+	"tags": [],
+	"description": "",
+	"content": "\nS3 -\u0026gt; Create bucket Bucket name: network-cost-logs-679609137785 \u0026ldquo;Block all public access\u0026rdquo; = checked (recommended), or uncheck only if you know it needs to be public (usually NOT) Create Result after creation "
+},
+{
+	"uri": "/4-create-and-config-vpc-flow-logs-to-s3/",
+	"title": "Create and Configure VPC Flow Logs for S3",
+	"tags": [],
+	"description": "",
+	"content": " AWS Console → VPC → select the VPC you want to log → Actions tab → Create flow log. Filter: All (or Reject/Accept depending on your purpose). Destination: S3 bucket Create. Result after creation "
+},
+{
+	"uri": "/5-create-and-config-athena-to-s3/",
+	"title": "Create and Configure Athena for S3",
+	"tags": [],
+	"description": "",
+	"content": " Open Athena Query Editor → select database network_logs. Then go back to the Editor tab to create the database Run the command: CREATE EXTERNAL TABLE network_logs.vpc_flow_logs(\raccount_id string,\rinterface_id string,\rsrcaddr string,\rdstaddr string,\rsrcport int,\rdstport int,\rprotocol int,\rpackets bigint,\rbytes bigint,\rstart bigint,\rend bigint,\raction string,\rlog_status string\r)\rPARTITIONED BY (year string, month string, day string)\rSTORED AS PARQUET\rLOCATION \u0026#39;s3://\u0026lt;bucket-name\u0026gt;/\u0026lt;path\u0026gt;/\u0026#39;; "
+},
+{
+	"uri": "/6-create-and-config-aws-glue-to-s3/",
+	"title": "Create and Configure AWS Glue for S3",
+	"tags": [],
+	"description": "",
+	"content": " AWS Glue → Databases → Add database from Athena just created → name network_logs. AWS Glue → Crawlers → Create crawler: Name: crawler-\u0026lt;user-id\u0026gt; Data source: S3 → path s3://\u0026lt;bucket-name\u0026gt;/AWSLogs/ Create IAM role Output: Database network_logs, table prefix vpc_flow_logs. Run crawler. Result after execution "
+},
+{
+	"uri": "/7/",
+	"title": "Connect QuickSight to Athena (Processing)",
+	"tags": [],
+	"description": "",
+	"content": " Open AWS Console → search for QuickSight In QuickSight → go to Datasets → New dataset. Select Athena. Name: vpc_flow_logs_dataset. Select database: network_logs (or default if not changed). Select Table: vpc_flow_logs Click Select. In the dataset interface → click Edit/Preview data. Click Save \u0026amp; Visualize. In the analysis interface: Choose Vertical Bar Chart X-axis: start_datetime Value: Bytes (Sum) Group/Color: account_id Small Multiples: day Name: Network Cost Dashboard. Click Publish dashboard. "
+},
+{
+	"uri": "/8/",
+	"title": "AWS Budgets &amp; Cost Anomaly Detection",
+	"tags": [],
+	"description": "",
+	"content": " Create a Cost Alert Budget Go to AWS Console → Search for AWS Budgets → Create budget. Select Budget type: Cost budget. Period: Monthly (or Daily if you want quick testing) Start Month: Current month Budgeted amount: e.g., 5 USD (for testing) or a suitable amount. Add an alert when Actual cost ≥ 80% of budget (Warning) Add the email address to receive notifications when exceeding the threshold Result after creation Configure AWS Cost Anomaly Detection Go to Cost Anomaly Detection → Create monitor Monitor name: NAT-Gateway-Cost-Monitor Linked accounts: Select the account(s) you want to link. Create monitor. "
+},
+{
+	"uri": "/9/",
+	"title": "Create an SNS Topic to Receive Email Alerts",
+	"tags": [],
+	"description": "",
+	"content": " Go to Amazon SNS → Topics → Create topic. Type: Standard Name: cost-alerts-topic Create Inside the topic → Create subscription: Protocol: Email Endpoint: Your email address Create subscription Open your email → Confirm subscription. "
+},
+{
+	"uri": "/10/",
+	"title": "Clean Up Resources",
+	"tags": [],
+	"description": "",
+	"content": " Delete Data \u0026amp; Log Configurations Go to VPC → Flow Logs → delete log group / S3 log delivery. Delete log files in the S3 bucket, or delete the bucket if no longer needed. Delete Glue \u0026amp; Athena Configurations Go to Glue → Crawlers → delete crawler. Go to Glue → Databases → delete database network_logs. In Athena, delete related tables/views. Delete QuickSight Dataset \u0026amp; Dashboard Go to QuickSight → Datasets → delete dataset. Go to QuickSight → Analyses/Dashboards → delete. "
+},
+{
+	"uri": "/categories/",
+	"title": "Categories",
+	"tags": [],
+	"description": "",
+	"content": ""
+},
+{
+	"uri": "/tags/",
+	"title": "Tags",
+	"tags": [],
+	"description": "",
+	"content": ""
+}]

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Tạo và cấu hình AWS Glue cho S3 on Tạo mới tài khoản AWS</title>
+    <link>/vi/6-create-and-config-aws-glue-to-s3/</link>
+    <description>Recent content in Tạo và cấu hình AWS Glue cho S3 on Tạo mới tài khoản AWS</description>
+    <generator>Hugo</generator>
+    <language>vi</language>
+    <atom:link href="/vi/6-create-and-config-aws-glue-to-s3/index.xml" rel="self" type="application/rss+xml" />
+  </channel>
+</rss>
